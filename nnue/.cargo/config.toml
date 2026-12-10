@@ -1,0 +1,4 @@
+# The trainer only runs on this PC: use all its processor features (AVX2),
+# which makes training much faster. The engine itself is not built this way.
+[build]
+rustflags = ["-C", "target-cpu=native"]

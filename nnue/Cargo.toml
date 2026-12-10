@@ -1,0 +1,18 @@
+[package]
+name = "nnue"
+version = "0.1.0"
+edition = "2024"
+
+# Trainer for Oxigem's own neural network evaluation. Only the Rust standard
+# library and the engine (for the data format and positions), nothing else.
+[dependencies]
+engine = { path = "../engine" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+# Tests run optimized: they train small networks.
+[profile.test]
+opt-level = 3
